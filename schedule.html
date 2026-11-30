@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание подготовки к ЕГЭ</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f6f3;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--bd:#e3e3dd;
+--phys:#2b6fd6;--math:#e07b1a;--rus:#2f9e5b;--gym:#d6456b;--fix:#7a5bd1;--rest:#8a8a84;--plan:#0f9aa8;--free:#b9a24a;--sleep:#4a5170}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#151514;--card:#212120;--tx:#efefea;--mut:#9d9d96;--bd:#33332f;
+--phys:#6a9bff;--math:#f0a050;--rus:#5cc486;--gym:#f07a98;--fix:#a48cf0;--rest:#9a9a94;--plan:#4cc3d0;--free:#d8c470;--sleep:#8a93b8}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.35}
+header{padding:16px 16px 4px}
+h1{margin:0;font-size:20px}
+.sub{color:var(--mut);font-size:13px;margin-top:2px}
+nav{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
+nav button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+nav button.today::after{content:" •";color:var(--gym)}
+main{padding:0 16px 24px;max-width:640px;margin:0 auto}
+.blk{display:flex;gap:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.bar{width:6px;flex:0 0 6px}
+.in{padding:10px 12px 10px 0;flex:1}
+.t{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.n{font-weight:600;margin-top:1px}
+.d{font-size:13px;color:var(--mut);margin-top:2px}
+.main .n{font-size:16px}
+.small{opacity:.8}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;color:var(--mut);margin:4px 0 12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:20px}
+.sum span{font-size:12px;color:var(--mut)}
+.tip{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:8px}
+.tip h3{margin:0 0 4px;font-size:15px}
+.tip p{margin:0;font-size:14px;color:var(--mut)}
+h2{font-size:16px;margin:16px 0 8px}
+.blk.trk{cursor:pointer}
+.blk.done{opacity:.55}
+.blk.done .n{text-decoration:line-through}
+.chk{width:24px;height:24px;flex:0 0 24px;border:2px solid var(--bd);border-radius:8px;margin:auto 12px auto 0;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff}
+.chk.on{background:var(--rus);border-color:var(--rus)}
+.prog{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.prog .pb{height:8px;background:var(--bd);border-radius:6px;margin-top:6px;overflow:hidden}
+.prog .pf{height:100%;background:var(--rus)}
+.rst{width:100%;margin-top:8px;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font-size:14px}
+.sum span em{display:block;font-style:normal;color:var(--tx);margin-top:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎯 План подготовки к ЕГЭ</h1>
+<div class="sub">Физика → математика → русский. Подъём и отбой в одно время каждый день.</div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+var C={phys:"Физика",math:"Математика",rus:"Русский",gym:"Зал",fix:"Фиксированное",rest:"Отдых/еда",plan:"Планирование",free:"Свободное время",sleep:"Подготовка ко сну"};
+var D={
+"Пн":[
+["14:20","16:00","fix","Допы по русскому + дорога домой","Допы в школе 1,5 ч. Это вся подготовка по русскому на сегодня"],
+["16:00","16:45","rest","Обед и отдых","Без телефона: душ, прогулка или тишина"],
+["16:45","18:15","math","Математика: подготовка к репетитору","Доделать ДЗ, выписать вопросы и задачи, которые не получились. Физика сегодня была в школе"],
+["18:15","18:30","rest","Перерыв","Вода, тетрадь, проверить связь"],
+["18:30","20:00","fix","Репетитор по математике","Онлайн, дорога не нужна"],
+["20:00","20:45","rest","Ужин",""],
+["20:45","22:30","free","Свободное время","Без учёбы. Не яркие экраны ближе к 22:00"],
+["22:30","23:00","sleep","Подготовка ко сну","Душ, свет приглушить, телефон из спальни"]],
+"Вт":[
+["14:20","15:00","rest","Обед и отдых",""],
+["15:00","16:30","phys","Физика: теория + задачи","Главный блок дня, голова ещё свежая"],
+["16:30","18:30","gym","Зал (с дорогой)","Тренировка тоже перезагрузка мозга"],
+["18:30","19:15","rest","Душ и ужин",""],
+["19:15","20:00","rus","Русский: 1 тема + задание","Правило + 10–15 заданий"],
+["20:00","22:30","free","Свободное время",""],
+["22:30","23:00","sleep","Подготовка ко сну",""]],
+"Ср":[
+["14:20","15:00","rest","Обед и отдых",""],
+["15:00","16:30","phys","Физика: вебинар / ДЗ Школково","Самый плотный день по физике, потому что нет ни зала, ни репетитора. Если вебинар в другое время, меняй блоки местами"],
+["16:30","16:50","rest","Перерыв","Пройтись, воды, размяться"],
+["16:50","18:20","phys","Физика: решение задач","Разбор ошибок + новые задачи"],
+["18:20","19:15","rest","Ужин и отдых",""],
+["19:15","20:30","phys","Физика: закрепление","Задачи по теме дня или вебинар в записи"],
+["20:30","22:30","free","Свободное время",""],
+["22:30","23:00","sleep","Подготовка ко сну",""]],
+"Чт":[
+["14:20","15:00","rest","Обед и отдых",""],
+["15:00","16:30","math","Математика: теория + задачи","Свежая голова на математику"],
+["16:30","18:30","gym","Зал (с дорогой)",""],
+["18:30","19:15","rest","Душ и ужин",""],
+["19:15","20:45","phys","Физика: вебинар / ДЗ Школково","Переставь по времени вебинара, если нужно"],
+["20:45","22:30","free","Свободное время",""],
+["22:30","23:00","sleep","Подготовка ко сну",""]],
+"Пт":[
+["14:20","15:00","rest","Обед и отдых",""],
+["15:00","16:30","phys","Физика","Закрыть хвосты недели"],
+["16:30","17:00","rest","Перерыв",""],
+["17:00","17:45","rus","Русский (легко)","Одно задание или план сочинения"],
+["17:45","22:30","free","Свободный вечер","Друзья, фильм, игры. Это часть плана, а не награда"],
+["22:30","23:00","sleep","Подготовка ко сну",""]],
+"Сб":[
+["09:00","10:00","rest","Спокойное утро","Подъём не позже чем на 1 час позже обычного"],
+["10:00","12:00","gym","Зал (с дорогой)",""],
+["12:00","13:30","rest","Обед и отдых",""],
+["13:30","15:00","phys","Физика: сложные задачи / часть пробника","Раз в 2 недели полный пробник"],
+["15:00","15:30","rest","Перерыв",""],
+["15:30","17:00","math","Математика","Задачи части 2 или пробник"],
+["17:00","22:30","free","Свободный вечер","Полный отдых"],
+["22:30","23:00","sleep","Подготовка ко сну",""]],
+"Вс":[
+["08:30","10:00","fix","Репетитор по математике",""],
+["10:00","11:00","rest","Завтрак и отдых",""],
+["11:00","13:00","gym","Зал (с дорогой)",""],
+["13:00","14:00","rest","Обед",""],
+["14:00","15:30","rus","Русский: главный блок недели","Сочинение, нормы, разбор ошибок"],
+["15:30","16:00","rest","Перерыв",""],
+["16:00","16:45","plan","Итоги недели","Журнал ошибок + план на неделю"],
+["16:45","22:00","free","Свободный вечер","Лёгкий вечер, чтобы не копить тревогу"],
+["22:00","22:30","sleep","Подготовка ко сну","Сегодня ложись пораньше"]]
+};
+var NAMES=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+var TIPS=[
+["😴 Сон важнее лишнего часа учёбы","Спи 7,5–8 часов, вставай в одно время даже в выходные (допустимо +1 час). Память закрепляется ночью."],
+["🌙 Как легче засыпать","За 60 минут до сна приглушить свет и убрать телефон. Прохладная комната, душ вечером. Если мысли о делах, запиши их на бумаге на завтра."],
+["☕ Кофеин и еда","Кофе и энергетики не после 14:00. Не есть тяжёлое прямо перед сном. Пить воду, не пропускать обед."],
+["⏱ Работа блоками","90 минут работы, затем 15–20 минут настоящего перерыва: пройтись, окно, вода. Не соцсети: мозгу нужна смена деятельности."],
+["📵 Телефон","На время блока убрать в другую комнату или включить режим концентрации. Вебинар единственное исключение."],
+["📓 Журнал ошибок","Каждую ошибку записывай: тема, почему ошибся, как решать правильно. Раз в неделю (воскресенье) перечитывай. Это даёт баллы быстрее всего."],
+["🔁 Повторение","Новую тему повторяй через 1 день, 3 дня и 7 дней. Лучше короткие повторы, чем один длинный марафон."],
+["🏋️ Зал и движение","Зал держи, он снижает стресс и улучшает сон. После тренировки не садись сразу за сложную тему, сначала душ и еда."],
+["🧩 Не больше двух предметов в день","Каждый день только один или два предмета, чтобы голова не переключалась на всё сразу. Пн математика, Вт физика+русский, Ср физика, Чт математика+физика, Пт физика+русский, Сб физика+математика, Вс математика+русский."],
+["🎯 Приоритеты","Физика получает лучшие часы (после обеда), математика второй блок, русский короткими ежедневными порциями. Для 70–80 по русскому важна регулярность, а не объём."],
+["🚨 Если накрывает усталость","Пропусти один блок и отдохни по-настоящему, это нормально. Если неделю нет сил и пропал сон, поговори с родителями или школьным психологом."]
+];
+function mins(s){var p=s.split(":");return +p[0]*60+ +p[1]}
+function dur(b){return (mins(b[1])-mins(b[0]))/60}
+function fmt(h){var m=Math.round(h*60);return Math.floor(m/60)+" ч"+(m%60?" "+m%60+" мин":"")}
+var TRK={phys:1,math:1,rus:1,gym:1,fix:1,plan:1};
+var store={};
+try{store=JSON.parse(localStorage.getItem("ege_done")||"{}")}catch(e){store={}}
+function wk(){var d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+(function(){var w=wk(),n={};for(var k in store){if(k.indexOf(w+"|")===0)n[k]=1}store=n})();
+function save(){try{localStorage.setItem("ege_done",JSON.stringify(store))}catch(e){}}
+function kk(d,i){return wk()+"|"+d+"|"+i}
+function tg(d,i){var k=kk(d,i);if(store[k])delete store[k];else store[k]=1;save();var y=window.scrollY;render();window.scrollTo(0,y)}
+function resetWeek(){if(confirm("Сбросить отметки за эту неделю?")){store={};save();render()}}
+function subj(b){if(b[2]==="phys"||b[2]==="math"||b[2]==="rus")return b[2];if(b[3].indexOf("Репетитор")===0)return "math";if(b[3].indexOf("Допы")===0)return "rus";return null}
+function hrs(b){return b[3].indexOf("Допы")===0?1.5:dur(b)}
+var tabs=NAMES.concat(["Итоги","Советы"]);
+var now=new Date().getDay();var todayName=NAMES[(now+6)%7];
+var cur=todayName;
+function legend(){var h='<div class="legend">';["phys","math","rus","gym","fix","rest","plan","free"].forEach(function(k){h+='<span><i style="background:var(--'+k+')"></i>'+C[k]+'</span>'});return h+'</div>'}
+function render(){
+ var nav=document.getElementById("nav");nav.innerHTML="";
+ tabs.forEach(function(t){var b=document.createElement("button");b.textContent=t;
+  if(t===cur)b.className="on";if(t===todayName)b.className+=" today";
+  b.onclick=function(){cur=t;render();window.scrollTo(0,0)};nav.appendChild(b)});
+ var m=document.getElementById("main"),h="";
+ if(D[cur]){
+  h+=legend();
+  var tot=0,dn=0,dh=0,th=0;
+  D[cur].forEach(function(b,i){if(TRK[b[2]]){tot++;th+=dur(b);if(store[kk(cur,i)]){dn++;dh+=dur(b)}}});
+  h+='<div class="prog">Сделано '+dn+' из '+tot+' · '+fmt(dh)+' из '+fmt(th)+'<div class="pb"><div class="pf" style="width:'+(tot?Math.round(dn/tot*100):0)+'%"></div></div></div>';
+  D[cur].forEach(function(b,i){
+   var big=(b[2]==="phys"||b[2]==="math"||b[2]==="rus")?" main":"";
+   var sm=(b[2]==="sleep"||b[2]==="free")?" small":"";
+   var t=TRK[b[2]],on=t&&store[kk(cur,i)];
+   h+='<div class="blk'+big+sm+(t?' trk':'')+(on?' done':'')+'"'+(t?' onclick="tg(\''+cur+'\','+i+')"':'')+'><div class="bar" style="background:var(--'+b[2]+')"></div><div class="in"><div class="t">'+b[0]+' – '+b[1]+' · '+fmt(dur(b))+'</div><div class="n">'+b[3]+'</div>'+(b[4]?'<div class="d">'+b[4]+'</div>':'')+'</div>'+(t?'<div class="chk'+(on?' on':'')+'">'+(on?'✓':'')+'</div>':'')+'</div>'});
+ }else if(cur==="Итоги"){
+  var pl={phys:0,math:0,rus:0},dd={phys:0,math:0,rus:0},all=0,dall=0;
+  NAMES.forEach(function(d){D[d].forEach(function(b,i){var u=subj(b),x=store[kk(d,i)];
+   if(u){pl[u]+=hrs(b);if(x)dd[u]+=hrs(b)}
+   if(TRK[b[2]]){all++;if(x)dall++}})});
+  function r(v){return Math.round(v*10)/10}
+  h+='<h2>Эта неделя: сделано / по плану (часы)</h2><div class="sum"><div><b style="color:var(--phys)">'+r(dd.phys)+'/'+r(pl.phys)+'</b><span>Физика</span></div><div><b style="color:var(--math)">'+r(dd.math)+'/'+r(pl.math)+'</b><span>Математика</span></div><div><b style="color:var(--rus)">'+r(dd.rus)+'/'+r(pl.rus)+'</b><span>Русский</span></div></div>';
+  h+='<div class="prog">Всего отмечено '+dall+' из '+all+' пунктов<div class="pb"><div class="pf" style="width:'+(all?Math.round(dall/all*100):0)+'%"></div></div></div>';
+  h+='<button class="rst" onclick="resetWeek()">Сбросить отметки недели</button>';
+  h+='<div class="tip"><h3>Важно</h3><p>Время вебинаров Школково я не знаю, поэтому физические блоки можно двигать. Главное сохранять общий объём. Уроки в школе ты делаешь на месте, поэтому дома домашка почти не нужна, и это время идёт на ЕГЭ.</p></div>';
+  h+='<div class="tip"><h3>Раз в 2–3 недели</h3><p>Полный пробный вариант по каждому предмету в субботу вместо обычного блока. Смотри на динамику баллов и добавляй время слабым темам.</p></div>';
+ }else{
+  TIPS.forEach(function(t){h+='<div class="tip"><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>'});
+ }
+ m.innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
